@@ -11,8 +11,7 @@ cask "polarclock" do
 
   screen_saver "PolarClock.saver"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{Dir.home}/Library/Screen Savers/PolarClock.saver"]
+  preflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "PolarClock.saver"], chdir: "."
   end
 end
